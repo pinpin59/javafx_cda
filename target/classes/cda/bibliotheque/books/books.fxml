@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml" fx:controller="cda.bibliotheque.controller.BookController">
+    <TableView fx:id="booksTable" layoutX="10" layoutY="10" prefWidth="580" prefHeight="400">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" />
+            <TableColumn fx:id="colTitle" text="Title" />
+            <TableColumn fx:id="colReleaseDate" text="Release Date" />
+            <TableColumn fx:id="colIsAvailable" text="Available" />
+        </columns>
+    </TableView>
+    <Button text="Add Book" layoutX="500" layoutY="420" onAction="#addBook" />
+</AnchorPane>
