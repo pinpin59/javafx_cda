@@ -12,7 +12,7 @@ import cda.bibliotheque.model.Author;
 
 public class AuthorDAO {
 
-    private Connection connection;
+    private final Connection connection;
 
     public AuthorDAO() {
         this.connection = DatabaseConnection.getConnection();
@@ -27,8 +27,7 @@ public class AuthorDAO {
                         rs.getInt("id"),
                         rs.getString("lastname"),
                         rs.getString("firstname"),
-                        rs.getDate("born_at")
-                ));
+                        rs.getDate("born_at")));
             }
         } catch (SQLException e) {
             System.err.println("Erreur de la récupération dans getAllAuthors -> " + e.getMessage());

@@ -25,6 +25,9 @@ public class BookController {
     private TableView<Book> booksTable;
 
     @FXML
+    private TableColumn<Book, String> colId;
+
+    @FXML
     private TableColumn<Book, String> colTitle;
 
     @FXML
@@ -41,53 +44,53 @@ public class BookController {
 
     @FXML
     public void initialize() {
+        colId.setCellValueFactory(cell -> new SimpleStringProperty(String.valueOf(cell.getValue().getId())));
         colTitle.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getTitle()));
         colReleaseDate.setCellValueFactory(cell -> new SimpleObjectProperty<>(cell.getValue().getReleaseDate()));
         colIsAvailable.setCellValueFactory(cell -> new SimpleObjectProperty<>(cell.getValue().isAvailable()));
 
-        // colActions.setCellFactory(cell -> new TableCell<>() {
-        // private final Button buttonEdit = new Button("Modifier");
-        // private final Button buttonDelete = new Button("Supprimer");
-        // private final HBox box = new HBox(10, buttonEdit, buttonDelete);
+        colActions.setCellFactory(cell -> new TableCell<>() {
+            private final Button buttonEdit = new Button("Modifier");
+            private final Button buttonDelete = new Button("Supprimer");
+            private final HBox box = new HBox(10, buttonEdit, buttonDelete);
 
-        // {
-        // buttonEdit.setOnAction(event -> {
-        // int index = getIndex();
-        // Book bookToEdit = booksTable.getItems().get(index);
-        // try {
-        // FXMLLoader loader = new
-        // FXMLLoader(App.class.getResource("books/edit-book.fxml"));
-        // Parent parent = loader.load();
+            {
+                buttonEdit.setOnAction(event -> {
+                    int index = getIndex();
+                    Book bookToEdit = booksTable.getItems().get(index);
+                    try {
+                        FXMLLoader loader = new FXMLLoader(App.class.getResource("books/edit-book.fxml"));
+                        Parent parent = loader.load();
 
-        // EditBookController editBookController = loader.getController();
-        // editBookController.setBook(bookToEdit);
+                        EditBookController editBookController = loader.getController();
+                        editBookController.setBook(bookToEdit);
 
-        // App.getScene().setRoot(parent);
-        // } catch (IOException e) {
-        // System.out.println(e.getCause());
-        // System.err.println("Erreur lors de la création du bouton edit ->" + e);
-        // }
-        // });
+                        App.getScene().setRoot(parent);
+                    } catch (IOException e) {
+                        System.out.println(e.getCause());
+                        System.err.println("Erreur lors de la création du bouton edit ->" + e);
+                    }
+                });
 
-        // buttonDelete.setOnAction(event -> {
-        // int index = getIndex();
-        // Book bookToDelete = booksTable.getItems().get(index);
-        // bookDAO.deleteBook(bookToDelete.getId());
-        // loadBooks();
-        // });
-        // }
+                buttonDelete.setOnAction(event -> {
+                    int index = getIndex();
+                    Book bookToDelete = booksTable.getItems().get(index);
+                    bookDAO.deleteBook(bookToDelete.getId());
+                    loadBooks();
+                });
+            }
 
-        // @Override
-        // protected void updateItem(Void item, boolean empty) {
-        // super.updateItem(item, empty);
-        // if (empty) {
-        // setGraphic(null);
-        // } else {
-        // setGraphic(box);
-        // }
-        // }
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty) {
+                    setGraphic(null);
+                } else {
+                    setGraphic(box);
+                }
+            }
 
-        // });
+        });
 
         loadBooks();
     }
