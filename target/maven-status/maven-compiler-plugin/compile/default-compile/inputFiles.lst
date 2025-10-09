@@ -3,6 +3,8 @@ C:\Users\kevin\Documents\javafx_cda\src\main\java\cda\bibliotheque\dao\AuthorDAO
 C:\Users\kevin\Documents\javafx_cda\src\main\java\cda\bibliotheque\controller\Book\EditBookController.java
 C:\Users\kevin\Documents\javafx_cda\src\main\java\cda\bibliotheque\dao\BookDAO.java
 C:\Users\kevin\Documents\javafx_cda\src\main\java\cda\bibliotheque\dao\DatabaseConnection.java
+C:\Users\kevin\Documents\javafx_cda\src\main\java\cda\bibliotheque\model\Editor.java
+C:\Users\kevin\Documents\javafx_cda\src\main\java\cda\bibliotheque\dao\EditorDAO.java
 C:\Users\kevin\Documents\javafx_cda\src\main\java\cda\bibliotheque\controller\Author\CreateAuthorController.java
 C:\Users\kevin\Documents\javafx_cda\src\main\java\cda\bibliotheque\controller\Author\AuthorController.java
 C:\Users\kevin\Documents\javafx_cda\src\main\java\cda\bibliotheque\controller\Author\EditAuthorController.java
@@ -13,3 +15,6 @@ C:\Users\kevin\Documents\javafx_cda\src\main\java\cda\bibliotheque\controller\Pr
 C:\Users\kevin\Documents\javafx_cda\src\main\java\cda\bibliotheque\controller\Book\BookController.java
 C:\Users\kevin\Documents\javafx_cda\src\main\java\cda\bibliotheque\model\Author.java
 C:\Users\kevin\Documents\javafx_cda\src\main\java\cda\bibliotheque\controller\Book\CreateBookController.java
+C:\Users\kevin\Documents\javafx_cda\src\main\java\cda\bibliotheque\controller\Editor\CreateEditorController.java
+C:\Users\kevin\Documents\javafx_cda\src\main\java\cda\bibliotheque\controller\Editor\EditEditorController.java
+C:\Users\kevin\Documents\javafx_cda\src\main\java\cda\bibliotheque\controller\Editor\EditorController.java
